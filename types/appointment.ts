@@ -45,7 +45,11 @@ export interface Appointment {
     | "in_progress"
     | "completed"
     | "cancelled"
-    | "no_show";
+    | "no_show"
+    // Queue Skip & Recall: reversible doctor skip (never completed or
+    // served). Setting it is doctor-only; it is filterable like every
+    // other status.
+    | "skipped";
 
   notes?: string | null;
 
@@ -140,10 +144,10 @@ export interface AppointmentsPage {
  * `page` defaults to 1, `per_page` defaults to 15 and is capped at 50
  * (larger values are rejected with 422). `search` matches a substring of
  * the patient name, doctor name or status; `status` matches one of
- * pending | arrived | in_progress | completed | cancelled | no_show;
- * `date` (optional, YYYY-MM-DD) narrows the rows to ONE calendar day —
- * purely additive, so callers that omit it keep the exact rows they had
- * before (A2/F-02).
+ * pending | arrived | in_progress | completed | cancelled | no_show |
+ * skipped; `date` (optional, YYYY-MM-DD) narrows the rows to ONE
+ * calendar day — purely additive, so callers that omit it keep the exact
+ * rows they had before (A2/F-02).
  */
 export interface AppointmentsPageParams {
   page?: number;

@@ -111,6 +111,64 @@ export default function ProfileContent({
                   {profile?.phone || "-"}
                 </h3>
               </div>
+
+              {/* Phase 1 — the linked Doctor directory record, shown only
+                  for a doctor account (the backend attaches `doctor`
+                  exclusively to that role). Read-only: the account link
+                  is server-managed by app:doctor. */}
+              {profile?.doctor && (
+                <div className="rounded-2xl border border-sky-100 bg-sky-50 p-5 sm:p-6 md:col-span-3">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <p className="text-sm font-semibold text-sky-700">
+                      Linked doctor profile
+                    </p>
+                    <span className="rounded-full border border-sky-200 bg-white px-3 py-1 text-xs font-semibold text-sky-700">
+                      Doctor account
+                    </span>
+                  </div>
+
+                  <div className="mt-4 grid gap-4 md:grid-cols-3">
+                    <div>
+                      <p className="text-xs text-slate-500">Doctor name</p>
+                      <p className="mt-1 font-semibold text-slate-900">
+                        {profile.doctor.name}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-xs text-slate-500">Specialty</p>
+                      <p className="mt-1 font-semibold text-slate-900">
+                        {profile.doctor.specialty || "—"}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-xs text-slate-500">Doctor email</p>
+                      <p className="mt-1 break-all font-semibold text-slate-900">
+                        {profile.doctor.email || "—"}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-xs text-slate-500">Doctor phone</p>
+                      <p className="mt-1 font-semibold text-slate-900">
+                        {profile.doctor.phone || "—"}
+                      </p>
+                    </div>
+                    {profile.doctor.bio && (
+                      <div className="md:col-span-2">
+                        <p className="text-xs text-slate-500">Bio</p>
+                        <p className="mt-1 text-sm text-slate-600">
+                          {profile.doctor.bio}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+
+                  <p className="mt-4 text-xs text-slate-500">
+                    This link is managed by the clinic administrator. Your
+                    private notes and clinical appointments are scoped to
+                    this record.
+                  </p>
+                </div>
+              )}
             </div>
           )}
 

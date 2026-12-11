@@ -19,6 +19,7 @@ import {
   Building2,
   Home,
   Tags,
+  FileText,
 } from "lucide-react";
 
 import { useLanguage } from "@/context/LanguageContext";
@@ -42,6 +43,9 @@ export function Sidebar() {
     { label: dict.dashboardPages.queue.title, href: "/dashboard/queue", icon: UserRound },
     { label: dict.dashboardPages.reviews.title, href: "/dashboard/reviews", icon: Star },
     { label: dict.dashboardPages.messages.title, href: "/dashboard/messages", icon: MessageSquare },
+    // Phase 2 — explicit admin transfer of private-note ownership
+    // (identifier-only audit; note content is never shown here).
+    { label: "Private Notes", href: "/dashboard/private-notes", icon: FileText },
     { label: dict.dashboardPages.settings.title, href: "/dashboard/settings", icon: Settings },
   ];
 

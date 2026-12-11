@@ -593,6 +593,7 @@ export default function DashboardAppointmentsPage() {
                 <option value="completed">Completed</option>
                 <option value="cancelled">Cancelled</option>
                 <option value="no_show">No Show</option>
+                <option value="skipped">Skipped</option>
               </select>
             </div>
           </div>

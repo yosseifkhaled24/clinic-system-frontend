@@ -36,7 +36,17 @@ export default function LoginPage() {
     setIsLoading(true);
     try {
       const loggedInUser = await login(email, password);
-      router.push(loggedInUser.role === "admin" ? "/dashboard" : "/profile");
+
+      // Role-aware landing: admins get the dashboard, linked/unlinked
+      // doctors get the doctor panel (which explains a missing link),
+      // everyone else keeps the profile page.
+      if (loggedInUser.role === "admin") {
+        router.push("/dashboard");
+      } else if (loggedInUser.role === "doctor") {
+        router.push("/doctor");
+      } else {
+        router.push("/profile");
+      }
     } catch (error) {
       if (getErrorStatus(error) === 403 && getErrorCode(error) === "email_not_verified") {
         setNeedsVerification(true);

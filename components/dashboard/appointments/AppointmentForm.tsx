@@ -107,8 +107,12 @@ export default function AppointmentForm({
       initialData.appointment_date
     );
 
+    // Queue Skip & Recall: a loaded row can be `skipped`, which the
+    // CREATE payload deliberately does not accept — the value is only
+    // echoed back on EDIT (the backend keeps it on an already-skipped
+    // row, but never lets the generic update transition INTO skipped).
     setStatus(
-      initialData.status
+      initialData.status as AppointmentCreatePayload["status"]
     );
 
     setNotes(
@@ -345,6 +349,15 @@ export default function AppointmentForm({
                 <option value="no_show">
                   No Show
                 </option>
+
+                {/* Queue Skip & Recall: only offered when the loaded row
+                    already IS skipped — the create form can never reach
+                    this state (the backend rejects creating one). */}
+                {initialData?.status === "skipped" && (
+                  <option value="skipped">
+                    Skipped
+                  </option>
+                )}
 
               </select>
 

@@ -46,7 +46,7 @@ export function Navbar() {
     { label: dict.nav.contact, href: "/contact", icon: Phone },
   ];
 
-  if (pathname.startsWith("/dashboard")) {
+  if (pathname.startsWith("/dashboard") || pathname.startsWith("/doctor")) {
     return null;
   }
 
@@ -94,6 +94,15 @@ export function Navbar() {
               <Button className="rounded-full bg-sky-600 px-4 hover:bg-sky-700 lg:px-5">
                 <LayoutDashboard size={18} className="mr-1 lg:mr-2" />
                 <span className="hidden lg:inline">Dashboard</span>
+              </Button>
+            </Link>
+          )}
+
+          {user?.role === "doctor" && (
+            <Link href="/doctor">
+              <Button className="rounded-full bg-sky-600 px-4 hover:bg-sky-700 lg:px-5">
+                <Stethoscope size={18} className="mr-1 lg:mr-2" />
+                <span className="hidden lg:inline">Doctor Panel</span>
               </Button>
             </Link>
           )}
@@ -187,6 +196,15 @@ export function Navbar() {
                   <Button className="w-full rounded-2xl bg-sky-600 hover:bg-sky-700">
                     <LayoutDashboard size={18} className="mr-2" />
                     Dashboard
+                  </Button>
+                </Link>
+              )}
+
+              {user?.role === "doctor" && (
+                <Link href="/doctor" onClick={closeMobile}>
+                  <Button className="w-full rounded-2xl bg-sky-600 hover:bg-sky-700">
+                    <Stethoscope size={18} className="mr-2" />
+                    Doctor Panel
                   </Button>
                 </Link>
               )}

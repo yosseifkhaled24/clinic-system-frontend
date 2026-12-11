@@ -66,6 +66,11 @@ export default function AppointmentTable({
       case "cancelled":
         return "bg-red-100 text-red-700";
 
+      // Queue Skip & Recall: the reversible skip is visually distinct
+      // from the completed/cancelled terminal states.
+      case "skipped":
+        return "bg-orange-100 text-orange-700";
+
       default:
         return "bg-yellow-100 text-yellow-700";
     }

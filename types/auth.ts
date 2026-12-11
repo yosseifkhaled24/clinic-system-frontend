@@ -1,3 +1,5 @@
+import type { Doctor } from "./doctor";
+
 export interface LoginPayload {
   email: string;
   password: string;
@@ -17,6 +19,16 @@ export interface AuthUser {
   email: string;
   phone?: string | null;
   role?: string;
+
+  /**
+   * Phase 1 — the linked Doctor directory record.
+   *
+   * Present ONLY on doctor accounts (the backend attaches it on login,
+   * GET /api/user and profile updates): `null` when the account has not
+   * been linked to a Doctor record yet, `undefined` for admin/patient
+   * accounts, which keep their exact existing payload shape.
+   */
+  doctor?: Doctor | null;
 }
 
 export interface AuthResponse {

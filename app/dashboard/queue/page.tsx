@@ -17,7 +17,7 @@ import { queueService } from "@/services/queue.service";
 import { useVisibilityPoll } from "@/hooks/useVisibilityPoll";
 
 import { getDictionary } from "@/lib/i18n";
-import { getErrorMessage } from "@/lib/errors";
+import { getErrorMessage, getErrorStatus } from "@/lib/errors";
 
 import type { PaymentMethod } from "@/types/appointment";
 import type { DoctorQueue, QueuePatient } from "@/types/queue";
@@ -170,6 +170,48 @@ export default function DashboardQueuePage() {
     // Skipped patients become no_show and are NOT reinserted; the
     // backend also releases their capacity slot.
     return runStatusAction(patient.id, "no_show");
+  }
+
+  /**
+   * Recall a skipped patient back into the active queue.
+   *
+   * Primary path: the EXISTING doctor-scoped recall endpoint
+   * (POST /api/doctor/queue/{id}/recall) — no duplicate endpoint is
+   * introduced. This control center is admin-only while that endpoint
+   * is doctor-scoped (403 here), and the legacy `no_show` rows this
+   * card labels "Skipped" are not in the reversible `skipped` state
+   * (422); in those two cases the patient is brought back through the
+   * status endpoint this card already uses for Arrive/Start. Either
+   * way the SAME appointment row and queue number are preserved, the
+   * queues are refetched, and the patient reappears in `waiting`.
+   */
+  async function handleRecall(patient: QueuePatient) {
+    if (busyId !== null) return;
+
+    try {
+      setBusyId(patient.id);
+
+      try {
+        await queueService.recall(patient.id);
+      } catch (err) {
+        const status = getErrorStatus(err);
+
+        if (status !== 403 && status !== 422) throw err;
+
+        await appointmentsService.updateStatus(
+          patient.id,
+          "arrived"
+        );
+      }
+
+      await loadQueues();
+    } catch (err) {
+      setError(
+        getErrorMessage(err, "Failed to recall the patient.")
+      );
+    } finally {
+      setBusyId(null);
+    }
   }
 
   /**
@@ -347,6 +389,7 @@ export default function DashboardQueuePage() {
                   onArrive={handleArrive}
                   onStart={handleStart}
                   onSkip={handleSkip}
+                  onRecall={handleRecall}
                   onCallNext={handleCallNext}
                   onComplete={openCompleteDialog}
                 />
